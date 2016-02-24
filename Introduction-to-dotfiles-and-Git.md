@@ -37,9 +37,24 @@ Tracking your dotfiles has a few benefits:
 * Cloud backup: using remotes you can push your repository to a different
   location, such as GitHub, like I do. Keeping an online backup of my
   configuration is good if my OS ever crashed and I had to reinstall. Plus,
-  I can setup my configuration on a new machine, physical or virtua, with
+  I can setup my configuration on a new machine, physical or virtual, with
   just a clone.
 * Synchronization: talking about multiple computers, how about keeping the
   configuration the same on all of them. Via remotes you can pull your latest
   changes you did on a different machine to make both machines host the
   same settings.
+
+## Recommended approach
+
+The most common approach is to keep your configuration files centralized in a
+folder, maybe ~/.dotfiles or ~/dotfiles. Then, symlink your files from your
+dotfiles directory to the place where they should be in. As an example,
+~/.bashrc could be a symlink pointing to ~/.dotfiles/bash/bashrc. The point of
+this is that any modification to your ~/.bashrc will automatically modify the
+central copy.
+
+This approach is only valid when your operating system supports symlinks on a
+easy fashion. Therefore, you need an OS that supports this, such as Linux,
+BSD or MacOS X. Since these are the operating systems that use dotfiles,
+you shouldn't need to worry. But if you try to use your dotfiles on Windows
+(Cygwin, MSYS or similar), you'll have to use workarounds.
